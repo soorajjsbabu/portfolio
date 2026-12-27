@@ -1,0 +1,55 @@
+# Publishes both designs together:
+#   main                      -> https://soorajjsbabu.github.io/portfolio/
+#   branch follow-the-paper   -> https://soorajjsbabu.github.io/portfolio/paper/
+# It runs on every push to main. After pushing to the branch, run it by hand:
+# Actions > Deploy site > Run workflow.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the current site
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: current
+      - name: Get the new design
+        uses: actions/checkout@v6
+        with:
+          ref: follow-the-paper
+          path: paper
+        continue-on-error: true # the main site still deploys if the branch is gone
+      - name: Put them together
+        run: |
+          mkdir -p site
+          cp -r current/. site/
+          rm -rf site/.git site/.github
+          if [ -f paper/index.html ]; then
+            mkdir -p site/paper
+            cp -r paper/. site/paper/
+            rm -rf site/paper/.git site/paper/.github
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
