@@ -244,6 +244,11 @@ header nav{display:flex;flex-wrap:wrap;gap:0 24px}header nav a:hover{text-decora
 <style>
 #about .cols{margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}#about .cols p+p{margin-top:14px}
 .skills{display:grid;align-content:start;gap:22px;margin:0;padding:clamp(24px,3vw,36px);border-radius:18px;background:var(--tint)}
+.certs-h{margin-top:clamp(40px,5vw,64px)}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,56px);margin-top:18px}
+.certs li{padding:18px 0;border-top:1px solid var(--line)}.certs h4{margin-bottom:2px}
+.certs a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(max-width:640px){.certs{grid-template-columns:minmax(0,1fr)}}
 .skills dt{font-weight:600}.skills dd{margin:4px 0 0;color:var(--mute)}
 </style>
 <section id="about"><div class="w">
@@ -257,7 +262,14 @@ header nav{display:flex;flex-wrap:wrap;gap:0 24px}header nav a:hover{text-decora
     <div><dt>Development</dt><dd>Python, JavaScript, TypeScript, Vue, FastAPI, Docker</dd></div>
   </dl>
   </div>
-  
+  <h3 class="certs-h rise">Certificates</h3>
+  <ul class="certs">
+    <li class="rise"><h4>Business Analyst Professional Certificate</h4><p class="mute">Microsoft, via Coursera. In progress</p></li>
+    <li class="rise"><h4>Extract, Transform and Load Data in Power BI</h4><p class="mute">Microsoft, via Coursera. Jan 2026</p><a href="https://www.coursera.org/account/accomplishments/verify/EXM60VEFO0JH" target="_blank" rel="noopener" aria-label="View certificate: Extract, Transform and Load Data in Power BI">View certificate</a></li>
+    <li class="rise"><h4>Harnessing the Power of Data with Power BI</h4><p class="mute">Microsoft, via Coursera. Jan 2026</p><a href="https://www.coursera.org/account/accomplishments/records/VZQPPQXDQL2W" target="_blank" rel="noopener" aria-label="View certificate: Harnessing the Power of Data with Power BI">View certificate</a></li>
+    <li class="rise"><h4>Preparing Data for Analysis with Microsoft Excel</h4><p class="mute">Microsoft, via Coursera. Jan 2026</p><a href="https://www.coursera.org/account/accomplishments/records/ZB47ZU88XLM7" target="_blank" rel="noopener" aria-label="View certificate: Preparing Data for Analysis with Microsoft Excel">View certificate</a></li>
+    <li class="rise"><h4>Python for Everybody Specialization</h4><p class="mute">University of Michigan, via Coursera. Aug 2020. Five courses, capstone with honours</p><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/ST5EWNCMPZFX" target="_blank" rel="noopener" aria-label="View certificate: Python for Everybody Specialization">View certificate</a></li>
+  </ul>
 </div></section>
 
 <style>
