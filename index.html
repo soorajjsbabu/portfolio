@@ -103,13 +103,15 @@ header nav{display:flex;flex-wrap:wrap;gap:0 24px}header nav a:hover{text-decora
 </div></div>
 
 <style>
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(24px,4vw,48px);padding-block:clamp(36px,5vw,60px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,48px);padding-block:clamp(36px,5vw,60px)}
 .facts b{display:block;font-size:clamp(38px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--link)}
 @media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <ul class="w facts">
   <li><b>4</b>automated flows in use at Te Mata Estate</li>
-  <li><b>120</b>students, approximately, in one system at The Rock Academy</li>
+  <li><b>~2,600</b>creditor entries searched to match each supplier</li>
+  <li><b>~400</b>GL codes checked before any order is created</li>
+  <li><b>~120</b>students in one system at The Rock Academy</li>
   <li><b>2</b>systems handed over with full user manuals</li>
   <li><b>89%</b>on my own tests of an AI document assistant</li>
 </ul>
@@ -122,19 +124,23 @@ header nav{display:flex;flex-wrap:wrap;gap:0 24px}header nav a:hover{text-decora
 .pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .tools{margin-top:28px}.code{margin-top:10px}
 .map{margin:36px 0;padding:clamp(20px,3vw,36px);border-radius:18px;background:var(--tint);display:grid;gap:28px}
-.map ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:22px}
-.map li{position:relative;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;line-height:1.3;font-size:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.map>div>ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:22px}
+.map>div>ul>li{position:relative;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;line-height:1.3;font-size:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
 .map b{font-weight:600}.map span{font-size:14px}
 .map i{font-style:normal;font-size:13px;font-weight:600;margin-top:auto;padding-top:10px;color:light-dark(#a8371a,#ff9d83)}
 .map .a{background:var(--blue);color:#fff;box-shadow:none}.map .a i{color:#fff}
-.map li+li::before{content:"";position:absolute;left:-17px;top:50%;width:9px;height:9px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
-@media(max-width:860px){.map ul{grid-auto-flow:row;gap:20px}.map li+li::before{left:50%;top:-15px;transform:translateX(-50%) rotate(135deg)}.map i{padding-top:4px}}
-/* The exception path: a coral box off the main row, joined to the automatic steps by dashed lines. */
-.map .x{margin-top:14px;box-shadow:inset 0 0 0 2px var(--coral)}
-.map .x::before,.map .x::after{content:"";position:absolute;box-sizing:border-box;width:auto;transform:none;border:0 dashed var(--coral)}
-.map .x::before{display:none}.map .x::after{left:calc(50% - 1px);top:-36px;height:36px;border-left-width:2px}
-@media(min-width:861px){.map .six{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}.map .x{grid-column:3/-1}
-.map .x::before{display:block;left:12%;right:12%;top:-36px;height:18px;border-width:0 2px 2px}.map .x::after{top:-18px;height:18px}}
+.map>div>ul>li+li::before{content:"";position:absolute;left:-17px;top:50%;width:9px;height:9px;border:solid var(--mute);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+@media(max-width:860px){.map>div>ul{grid-auto-flow:row;gap:20px}.map>div>ul>li+li::before{left:50%;top:-15px;transform:translateX(-50%) rotate(135deg)}.map i{padding-top:4px}}
+/* The exception path: a coral box off the main row. Dashed lines join it to the three steps that can fail. */
+.map .x{margin-top:14px;box-shadow:inset 0 0 0 2px var(--coral)}.map .pts{max-width:80ch;font-size:14px}
+.map .x::before,.map .x::after,.six::before,.map .e::after{box-sizing:border-box;border:0 dashed var(--coral)}
+@media(min-width:861px){.map .six{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}.map .x{grid-column:3/6}
+.map .x::before,.map .x::after{content:"";position:absolute;top:-36px;width:auto;transform:none}
+.map .x::before{left:calc((100% - 44px)/6 - 1px);right:calc((100% - 44px)/6 - 1px);height:18px;border-width:0 2px 2px}.map .x::after{left:calc(50% - 1px);height:36px;border-left-width:2px}}
+/* On phones the line runs down the side, past "File the PDF". */
+@media(max-width:860px){.map .six{grid-template-columns:minmax(0,1fr) 14px;column-gap:0;margin-right:-14px}.map .six>li{grid-column:1}.map .x::before{display:none}
+.six::before{content:"";grid-area:3/2/7/3;margin:30px 0 -64px;border-width:2px 2px 2px 0}
+.map .e+.e::after{content:"";position:absolute;left:100%;top:30px;width:14px;border-top-width:2px}}
 .more{margin-top:28px}.more summary{width:fit-content;padding:9px 4px;font-weight:600;color:var(--link);cursor:pointer}.more summary:hover{text-decoration:underline;text-underline-offset:3px}
 .story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px clamp(28px,4vw,56px);padding-top:18px}
 </style>
@@ -147,16 +153,16 @@ header nav{display:flex;flex-wrap:wrap;gap:0 24px}header nav a:hover{text-decora
     <p class="lead">I replaced a fully manual accounts payable process with four Power Automate flows. The admin team now uses them.</p>
     <div class="map">
       <div><h4>Before</h4><ul><li class="p"><b>Read the invoice and sort it</b><i>Person</i></li><li class="p"><b>Chase a signature and GL code</b><i>Person</i></li><li class="p"><b>Retype it into MYOB EXO</b><i>Person</i></li><li class="p"><b>File the PDF</b><i>Person</i></li><li class="p"><b>Fill in its details</b><i>Person</i></li></ul></div>
-      <div><h4>After</h4><ul class="six"><li class="a"><b>Send it to the approver</b><span>On a schedule</span><i>Automatic</i></li><li class="p"><b>Sign and choose the GL code</b><span>In one step</span><i>Person</i></li><li class="a"><b>Read the invoice</b><span>With AI Builder</span><i>Automatic</i></li><li class="a"><b>Match the supplier</b><span>Eight rules, strictest first</span><i>Automatic</i></li><li class="a"><b>Create the purchase order</b><i>Automatic</i></li><li class="a"><b>File the PDF</b><span>Only if the order succeeds</span><i>Automatic</i></li><li class="x"><b>If anything goes wrong</b><span>The admin team is emailed that invoice and the reason in plain English, then files it by hand</span><i>Person</i></li></ul></div>
+      <div><h4>After</h4><ul class="six"><li class="a"><b>Send it to the approver</b><span>By email, on a schedule</span><i>Automatic</i></li><li class="p"><b>Sign and choose the GL code</b><span>In one step</span><i>Person</i></li><li class="a e"><b>Read the invoice</b><span>With AI Builder</span><i>Automatic</i></li><li class="a e"><b>Match the supplier and GL code</b><span>Eight supplier rules, live GL list</span><i>Automatic</i></li><li class="a e"><b>Create the purchase order</b><span>SQL stored procedure</span><i>Automatic</i></li><li class="a"><b>File the PDF</b><span>In SharePoint</span><i>Automatic</i></li><li class="x"><b>If anything goes wrong</b><ul class="pts"><li>Can’t read the invoice, or match the supplier or GL code? No purchase order is created.</li><li>Purchase order fails? The PDF isn’t filed.</li><li>Either way, the admin team gets an Outlook email with that invoice and the reason in plain English, then handles it by hand.</li></ul><i>Person</i></li></ul></div>
     </div>
     <div class="cols pair">
-      <div><h4>It fails loudly, never silently</h4><p>Filing wrong data quietly is worse than not filing it at all. If the system can’t process an invoice with confidence, it stops and emails that invoice to the admin team, with the problem explained in plain English. Nobody has to search a pile of invoices or open Power Automate to find out what happened.</p></div>
+      <div><h4>It fails loudly, never silently</h4><p>Filing wrong data quietly is worse than not filing it at all. If it can’t read the invoice, or match the supplier or GL code, it never creates a purchase order. If the purchase order fails, it never files the PDF. Either way, it emails that invoice to the admin team, with the problem explained in plain English. Nobody has to search a pile of invoices or open Power Automate to find out what happened.</p></div>
       <div><h4>The analysis</h4><p>I mapped the existing process with the admin team and found the manual handoffs and gaps between systems. I compared e-signing tools before choosing one, and finished with a report of prioritised recommendations.</p></div>
       <div><h4>The hardest part</h4><p>Supplier names on invoices rarely match the ledger. I wrote eight matching rules, run strictest first across about 2,600 entries. Anything ambiguous goes to a person, because a wrong posting nobody notices is worse than none.</p></div>
       <div><h4>The workaround</h4><p>MYOB EXO’s purchase order API was read-only. I created orders through a SQL stored procedure instead, built and tested on a copy of the live database first.</p></div>
     </div>
-    <details class="more"><summary>Read the full story</summary><div class="story"><div><h4>The problem</h4><p>Every supplier invoice was read, sorted, signed, retyped and filed by hand. The same details were typed twice, approvals couldn’t be tracked, and the process relied on one person.</p></div><div><h4>Approvals</h4><p>Three flows, one for each approver, send invoices out on a schedule for a signature and a GL code. Adding an approver is a settings change, not a rebuild.</p></div><div><h4>Processing</h4><p>A fourth flow starts when a signed invoice comes back. It reads the details with AI, matches the supplier, checks the GL code against the live accounting system and creates the purchase order. The PDF is filed only if the order succeeds.</p></div><div><h4>A silent failure</h4><p>The e-signing service reported invoices as sent, but no emails arrived. I traced the fault and worked with their support team, who found their security system had flagged the account as spam.</p></div><div><h4>Handover</h4><p>I delivered a user manual for non-technical staff, an operations manual, and a final report with prioritised recommendations.</p></div></div></details>
-    <p class="small mute tools">Power Automate, AI Builder, DocuSeal API, SharePoint, SQL Server, MYOB EXO</p>
+    <details class="more"><summary>Read the full story</summary><div class="story"><div><h4>The problem</h4><p>Every supplier invoice was read, sorted, signed, retyped and filed by hand. The same details were typed twice, approvals couldn’t be tracked, and the process relied on one person.</p></div><div><h4>Approvals</h4><p>Three flows, one for each approver, send invoices out on a schedule for a signature and a GL code. Adding an approver is a settings change, not a rebuild.</p></div><div><h4>Processing</h4><p>A fourth flow starts when a signed invoice comes back. It reads the details with AI, matches the supplier, checks the GL code against the live accounting system and creates the purchase order. The PDF is filed only if the order succeeds.</p></div><div><h4>A silent failure</h4><p>The e-signing service reported invoices as sent, but no emails arrived. I traced the fault and worked with the provider’s support team to find the cause.</p></div><div><h4>Handover</h4><p>I delivered a user manual for non-technical staff, an operations manual, and a final report with prioritised recommendations.</p></div></div></details>
+    <p class="small mute tools">Power Automate, SharePoint, Outlook integration, SQL Server, stored procedures, MYOB EXO, AI Builder, DocuSeal API</p>
     <p class="code"><a href="https://github.com/soorajjsbabu/power-automate-invoice-automation">See the redacted flows on GitHub</a></p>
   </article>
 </div></section>
@@ -315,17 +321,17 @@ form .btn{justify-self:start}
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   if (!calm && 'IntersectionObserver' in window) {
-    all('section h2, .lead, .case > h3, .case > .mute, .cols > div, .swap li, .cards li, .facts li, .svc li, .skills > div, .map li, .talk > *').forEach(e => e.classList.add('rise'));
+    all('section h2, .lead, .case > h3, .case > .mute, .cols > div, .swap li, .cards li, .facts li, .svc li, .skills > div, .map > div > ul > li, .talk > *').forEach(e => e.classList.add('rise'));
     // Neighbours follow each other; the process map runs step by step.
-    all('.map ul').forEach(u => [...u.children].forEach((e, i) => e.style.setProperty('--d', i * .22 + 's')));
+    all('.map > div > ul').forEach(u => [...u.children].forEach((e, i) => e.style.setProperty('--d', i * .22 + 's')));
     all('.cards, .cols, .facts').forEach(u => [...u.children].forEach((e, i) => e.style.setProperty('--d', i * .1 + 's')));
     document.documentElement.classList.add('js');
 
     const count = e => {
-      const text = e.textContent, end = parseInt(text), rest = text.replace(/^\d+/, ''), from = performance.now();
+      const text = e.textContent, [, before, digits, after] = text.match(/^(\D*)([\d,]+)(.*)$/), end = +digits.replace(/,/g, ''), from = performance.now();
       const tick = now => {
         const k = Math.min(1, (now - from) / 1100);
-        e.textContent = k < 1 ? Math.round(end * (1 - (1 - k) ** 3)) + rest : text;
+        e.textContent = k < 1 ? before + Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-NZ') + after : text;
         if (k < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
