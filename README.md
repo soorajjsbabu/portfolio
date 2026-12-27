@@ -1,5 +1,9 @@
-# Vue 3 + Vite
+# Portfolio
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Personal portfolio of Sooraj Srinivasa Babu. A single static page with no build step.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+- `index.html`: the whole site
+- `logos/`: company logos shown in the scrolling strip
+- `fonts/`: Hanken Grotesk, self-hosted (licence in `OFL.txt`)
+
+To view it, open `index.html` in a browser.
