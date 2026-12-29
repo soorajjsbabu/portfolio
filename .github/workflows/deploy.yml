@@ -1,7 +1,7 @@
 # Publishes both designs together:
-#   main                      -> https://soorajjsbabu.github.io/portfolio/
-#   branch follow-the-paper   -> https://soorajjsbabu.github.io/portfolio/paper/
-# It runs on every push to main. After pushing to the branch, run it by hand:
+#   main          -> https://soorajjsbabu.github.io/portfolio/
+#   branch test   -> https://soorajjsbabu.github.io/portfolio/test/
+# It runs on every push to main. After pushing to test, run it by hand:
 # Actions > Deploy site > Run workflow.
 name: Deploy site
 
@@ -31,21 +31,21 @@ jobs:
         with:
           ref: main
           path: current
-      - name: Get the new design
+      - name: Get the test design
         uses: actions/checkout@v6
         with:
-          ref: follow-the-paper
-          path: paper
+          ref: test
+          path: test
         continue-on-error: true # the main site still deploys if the branch is gone
       - name: Put them together
         run: |
           mkdir -p site
           cp -r current/. site/
           rm -rf site/.git site/.github
-          if [ -f paper/index.html ]; then
-            mkdir -p site/paper
-            cp -r paper/. site/paper/
-            rm -rf site/paper/.git site/paper/.github
+          if [ -f test/index.html ]; then
+            mkdir -p site/test
+            cp -r test/. site/test/
+            rm -rf site/test/.git site/test/.github
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
